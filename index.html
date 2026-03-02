@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever Love 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  overflow-x: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* Soft Glow Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.3), transparent 60%);
+  pointer-events: none;
+}
+
+/* Heading */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5em;
+  margin-top: 40px;
+  text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+/* Card Style Sections */
+.section {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 25px;
+  margin: 30px auto;
+  width: 85%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Message */
+textarea, input {
+  width: 85%;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  background: #ff4e88;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff2e6f;
+  transform: scale(1.05);
+}
+
+#personalMessage {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2em;
+  margin-top: 15px;
+  animation: fadeIn 2s ease forwards;
+}
+
+/* Candle */
+.candle {
+  font-size: 80px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.candle:hover {
+  transform: scale(1.1);
+}
+
+#surprise {
+  display: none;
+  font-size: 1.8em;
+  margin-top: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ff4e88; }
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  margin: 10px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Questbook */
+.quest-entry {
+  background: rgba(255,255,255,0.25);
+  padding: 10px;
+  margin: 10px auto;
+  border-radius: 15px;
+  width: 85%;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confetti Canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>To My Forever Love 💖</h1>
+
+<div class="section">
+  <h2>Write Your Love Message 💌</h2>
+  <textarea id="messageInput" placeholder="Tell him how much you love him..."></textarea><br>
+  <button onclick="showMessage()">Reveal Message</button>
+  <div id="personalMessage"></div>
+</div>
+
+<div class="section">
+  <h2>Make a Wish 🕯️</h2>
+  <div class="candle" onclick="blowCandle()">🕯️</div>
+  <div id="surprise">🎉 Surprise! You're my favorite person in the universe 💞</div>
+</div>
+
+<div class="section">
+  <h2>Our Memories 📸</h2>
+  <input type="file" accept="image/*" multiple onchange="loadImages(event)">
+  <div class="gallery" id="gallery"></div>
+</div>
+
+<div class="section">
+  <h2>Questbook 💗</h2>
+  <input type="text" id="questName" placeholder="Your name">
+  <textarea id="questMessage" placeholder="Leave a cute message..."></textarea>
+  <button onclick="addQuest()">Add Message</button>
+  <div id="questbook"></div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function showMessage() {
+  document.getElementById("personalMessage").innerText =
+    document.getElementById("messageInput").value;
+}
+
+function blowCandle() {
+  document.querySelector(".candle").innerText = "🕯";
+  document.getElementById("surprise").style.display = "block";
+}
+
+function loadImages(event) {
+  const gallery = document.getElementById("gallery");
+  Array.from(event.target.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      gallery.appendChild(img);
+    }
+    reader.readAsDataURL(file);
+  });
+}
+
+function addQuest() {
+  const name = document.getElementById("questName").value;
+  const message = document.getElementById("questMessage").value;
+  const div = document.createElement("div");
+  div.className = "quest-entry";
+  div.innerHTML = `<strong>${name}</strong>: ${message} 💖✨`;
+  document.getElementById("questbook").appendChild(div);
+}
+
+/* Floating Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+/* Confetti */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+for(let i=0;i<200;i++){
+  pieces.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*6+2,
+    d: Math.random()*100
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  pieces.forEach(p=>{
+    ctx.moveTo(p.x,p.y);
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+  });
+  ctx.fill();
+  update();
+}
+
+function update(){
+  pieces.forEach(p=>{
+    p.y+=Math.cos(p.d)+1+p.r/2;
+    if(p.y>canvas.height){p.y=0;}
+  });
+}
+
+setInterval(draw,20);
+</script>
+
+</body>
+</html>
